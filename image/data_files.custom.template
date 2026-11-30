@@ -1,0 +1,9 @@
+# mkqnximage snippet: copy this file to local/snippets/data_files.custom
+# inside your mkqnximage working folder and replace /path/to/stage/bin
+# with the folder holding the staged PulseGuard binaries (make stage).
+[uid=0 gid=0 perms=755] pulseguard/pulseguard-sampler  = /path/to/stage/bin/pulseguard-sampler
+[uid=0 gid=0 perms=755] pulseguard/pulseguard-monitor  = /path/to/stage/bin/pulseguard-monitor
+[uid=0 gid=0 perms=755] pulseguard/pulseguard-resmgr   = /path/to/stage/bin/pulseguard-resmgr
+[uid=0 gid=0 perms=755] pulseguard/pulseguard-display  = /path/to/stage/bin/pulseguard-display
+[uid=0 gid=0 perms=755] pulseguard/pulseguard-watchdog = /path/to/stage/bin/pulseguard-watchdog
+[uid=0 gid=0 perms=755] pulseguard/pulseguard-start    = /path/to/stage/bin/pulseguard-start

@@ -1,0 +1,35 @@
+#!/bin/sh
+# pulseguard-start — PulseGuard launcher.
+#
+# Normal mode: start the watchdog. It spawns and supervises the other
+# four processes (monitor, resmgr, display, sampler) in dependency
+# order and restarts any that die. Run this in the foreground of a
+# console or via the QEMU image's startup script.
+#
+# The watchdog finds its children via PATH, so make sure the install
+# directory is on it (this script adds its own directory).
+
+PGDIR=$(dirname "$0")
+case "$PGDIR" in
+    /*) : ;;
+    *)  PGDIR=$(pwd)/$PGDIR ;;
+esac
+export PATH="$PGDIR:$PATH"
+
+if [ "$1" = "--direct" ]; then
+    # Debug mode: no supervision. Start each process by hand, in
+    # dependency order, with explicit priorities via `on`. Useful when
+    # you want a dead process to STAY dead while you look at it.
+    on -p 41 pulseguard-monitor &
+    sleep 1
+    on -p 20 pulseguard-resmgr &
+    on -p 15 pulseguard-display &
+    sleep 1
+    on -p 30 pulseguard-sampler &
+    echo "PulseGuard started in --direct mode (no watchdog)."
+    echo "Stop everything with:  slay pulseguard-sampler pulseguard-display pulseguard-resmgr pulseguard-monitor"
+    wait
+    exit 0
+fi
+
+exec pulseguard-watchdog
