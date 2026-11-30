@@ -64,8 +64,8 @@ PulseGuard runs on the standard `mkqnximage` QEMU target
    ```
 
 3. Boot it with QEMU (see `image/run-guest.sh` for the exact,
-   verified invocation; TCG emulation, no KVM required) and log in
-   on the serial console, or SSH in as root with the baked-in key.
+   verified invocation; TCG emulation, no KVM required) and use
+   the serial console, which provides a root shell.
 4. Start PulseGuard:
 
    ```sh
